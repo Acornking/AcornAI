@@ -3,21 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>どんぐりAI</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌰</text></svg>">
+  <title>どんぐりAI - 森の王国の知恵袋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #101711;
-      --bg-panel: #18231a;
-      --bg-elevated: #213024;
-      --bg-input: #26382a;
-      --accent: #7cb342;
-      --accent-hover: #8bc34a;
-      --acorn-gold: #ffd54f;
-      --text-main: #eef5ef;
-      --text-muted: #9cb2a0;
-      --border: #2e4232;
-      --danger: #e57373;
+      --bg-dark: #111612;
+      --bg-panel: #19211b;
+      --bg-card: #212b23;
+      --bg-input: #171f19;
+      --border-subtle: rgba(139, 195, 74, 0.18);
+      --border-strong: rgba(139, 195, 74, 0.42);
+      --accent-green: #7cb342;
+      --accent-green-hover: #8bc34a;
+      --accent-acorn: #c68642;
+      --text-main: #eef4ef;
+      --text-muted: #98a89b;
+      --user-bubble: #233b28;
+      --ai-bubble: #1b241d;
+      --error-bg: rgba(183, 28, 28, 0.16);
+      --error-border: rgba(239, 83, 80, 0.45);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -27,209 +36,209 @@
     }
 
     body {
+      font-family: 'M PLUS Rounded 1c', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      height: 100dvh;
+      height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
+    /* SVGイラスト共通スタイル */
+    .acorn-svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* ヘッダー */
     header {
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      padding: 12px 20px;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
       z-index: 10;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 12px;
     }
 
     .brand-icon {
-      font-size: 26px;
-      background: var(--bg-elevated);
       width: 40px;
       height: 40px;
-      display: grid;
-      place-items: center;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .brand-info {
-      min-width: 0;
+      background: linear-gradient(135deg, #2b3a2e, #1d271f);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .brand-info h1 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--acorn-gold);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
     }
 
     .status-badge {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
-      max-width: 100%;
-    }
-
-    #status-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #757575;
-      flex-shrink: 0;
-      transition: background 0.25s, box-shadow 0.25s;
+      background-color: #757575;
+      transition: background-color 0.25s, box-shadow 0.25s;
     }
 
-    .status-dot.online {
-      background: #66bb6a;
-      box-shadow: 0 0 8px #66bb6a;
+    .status-dot.ok {
+      background-color: #66bb6a;
+      box-shadow: 0 0 8px rgba(102, 187, 106, 0.7);
     }
 
-    .status-dot.offline {
-      background: var(--danger);
+    .status-dot.err {
+      background-color: #ef5350;
+      box-shadow: 0 0 8px rgba(239, 83, 80, 0.7);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
     }
 
-    .btn-icon {
-      background: var(--bg-elevated);
+    .btn-ghost {
+      background: var(--bg-card);
       color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
+      border: 1px solid var(--border-subtle);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s;
+      transition: all 0.18s ease;
     }
 
-    .btn-icon:hover {
-      background: var(--bg-input);
-      border-color: var(--accent);
+    .btn-ghost:hover {
+      background: #2a372d;
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
-    .main-wrapper {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .chat-container {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      max-width: 900px;
-      width: 100%;
-      margin: 0 auto;
-      height: 100%;
-    }
-
-    #chat-box {
+    /* メインチャットエリア */
+    main {
       flex: 1;
       overflow-y: auto;
-      padding: 22px 18px;
+      padding: 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      align-items: center;
       scroll-behavior: smooth;
     }
 
-    #chat-box::-webkit-scrollbar {
-      width: 6px;
+    .chat-container {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
     }
 
-    #chat-box::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 3px;
-    }
-
-    .welcome-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+    /* ウェルカム画面 */
+    .welcome-screen {
+      margin: auto;
       text-align: center;
-      margin: auto 0;
+      padding: 28px 20px;
+      max-width: 640px;
       animation: fadeIn 0.35s ease;
     }
 
-    .welcome-card .big-emoji {
-      font-size: 44px;
-      margin-bottom: 10px;
+    .welcome-illustration {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      background: radial-gradient(circle at 30% 30%, #2d3e31, #19221b);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      animation: floatAcorn 3.2s ease-in-out infinite;
     }
 
-    .welcome-card h2 {
-      font-size: 18px;
-      color: var(--acorn-gold);
+    @keyframes floatAcorn {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .welcome-screen h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
-    .welcome-card p {
-      font-size: 13px;
+    .welcome-screen p {
       color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
     }
 
     .quick-prompts {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .quick-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      background: var(--bg-card);
       color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
     }
 
     .quick-btn:hover {
-      border-color: var(--accent);
-      background: var(--bg-input);
+      background: #29362c;
+      border-color: var(--accent-green);
+      transform: translateY(-2px);
     }
 
+    /* メッセージ吹き出し */
     .message-row {
       display: flex;
       gap: 12px;
-      animation: fadeIn 0.2s ease;
+      width: 100%;
+      animation: fadeIn 0.22s ease;
     }
 
     .message-row.user {
@@ -237,101 +246,99 @@
     }
 
     .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      margin-top: 2px;
     }
 
-    .message-row.user .avatar {
-      background: #2d4931;
+    .avatar.ai {
+      background: #232f25;
+      border: 1px solid var(--border-strong);
     }
 
-    .bubble-wrap {
+    .avatar.user {
+      background: #2e4b34;
+      border: 1px solid rgba(139, 195, 74, 0.35);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #c5e1a5;
+    }
+
+    .message-body {
       max-width: 82%;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
-    .message-row.user .bubble-wrap {
+    .message-row.user .message-body {
       align-items: flex-end;
     }
 
-    .sender-name {
-      font-size: 11px;
+    .sender-label {
+      font-size: 0.75rem;
       color: var(--text-muted);
+      font-weight: 700;
       padding: 0 4px;
     }
 
     .bubble {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
       padding: 13px 16px;
-      border-radius: 16px;
-      border-top-left-radius: 4px;
-      font-size: 14.5px;
-      line-height: 1.65;
+      border-radius: var(--radius-lg);
+      font-size: 0.95rem;
+      line-height: 1.68;
       word-break: break-word;
       white-space: pre-wrap;
     }
 
     .message-row.user .bubble {
-      background: #2b472f;
-      border-color: #3d6342;
-      border-radius: 16px;
+      background: var(--user-bubble);
+      border: 1px solid rgba(139, 195, 74, 0.3);
       border-top-right-radius: 4px;
     }
 
-    .message-row.error .bubble {
-      border-color: var(--danger);
-      background: rgba(229, 115, 115, 0.12);
+    .message-row.ai .bubble {
+      background: var(--ai-bubble);
+      border: 1px solid var(--border-subtle);
+      border-top-left-radius: 4px;
+    }
+
+    .message-row.ai .bubble.error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
       color: #ffcdd2;
     }
 
+    /* コードブロック装飾 */
     .bubble pre {
       background: #0d120e;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
       padding: 12px;
       margin: 10px 0;
       overflow-x: auto;
-      position: relative;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      white-space: pre;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #dcedc8;
     }
 
-    .bubble code.inline-code {
+    .bubble code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      color: var(--acorn-gold);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
     }
 
-    .copy-code-btn {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .copy-code-btn:hover {
-      color: var(--text-main);
-      border-color: var(--accent);
+    .bubble pre code {
+      background: transparent;
+      padding: 0;
     }
 
     .msg-actions {
@@ -340,36 +347,77 @@
       padding: 0 4px;
     }
 
-    .mini-action {
-      background: none;
+    .copy-btn {
+      background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 11px;
+      font-family: inherit;
+      font-size: 0.75rem;
       cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
     }
 
-    .mini-action:hover {
-      color: var(--acorn-gold);
+    .copy-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .input-container {
-      padding: 12px 18px 18px;
+    /* タイピング中アニメーション */
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 入力エリア */
+    footer {
+      padding: 12px 16px 16px;
       background: linear-gradient(to top, var(--bg-dark) 80%, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .input-box {
+    .input-wrapper {
+      width: 100%;
+      max-width: 820px;
       background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 8px 10px 8px 16px;
       display: flex;
       align-items: flex-end;
       gap: 10px;
-      transition: border-color 0.2s;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .input-box:focus-within {
-      border-color: var(--accent);
+    .input-wrapper:focus-within {
+      border-color: var(--accent-green-hover);
+      box-shadow: 0 6px 28px rgba(124, 179, 66, 0.18);
     }
 
     textarea {
@@ -378,13 +426,13 @@
       border: none;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 0.96rem;
       line-height: 1.5;
       resize: none;
       max-height: 160px;
-      min-height: 24px;
+      min-height: 26px;
+      padding: 5px 0;
       outline: none;
-      padding: 4px;
     }
 
     textarea::placeholder {
@@ -392,69 +440,99 @@
     }
 
     .send-btn {
-      background: var(--accent);
-      color: #101711;
+      background: var(--accent-green);
+      color: #0f1610;
       border: none;
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-weight: 700;
-      font-size: 13.5px;
+      border-radius: var(--radius-md);
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.18s ease;
       flex-shrink: 0;
     }
 
-    .send-btn:hover {
-      background: var(--accent-hover);
+    .send-btn:hover:not(:disabled) {
+      background: var(--accent-green-hover);
       transform: translateY(-1px);
     }
 
-    .send-btn.stop {
-      background: var(--danger);
-      color: #fff;
+    .send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .input-hint {
-      text-align: center;
-      font-size: 11px;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin-top: 8px;
+      margin-top: 6px;
+    }
+
+    /* 設定ドロワー */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .settings-drawer {
       position: fixed;
       top: 0;
-      right: -390px;
-      width: 370px;
-      max-width: 92vw;
-      height: 100dvh;
+      right: 0;
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
       background: var(--bg-panel);
-      border-left: 1px solid var(--border);
+      border-left: 1px solid var(--border-strong);
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      z-index: 100;
-      transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 16px;
       overflow-y: auto;
-      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.55);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
     }
 
     .settings-drawer.open {
-      right: 0;
+      transform: translateX(0);
     }
 
     .drawer-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
       padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .drawer-header h3 {
-      font-size: 16px;
-      color: var(--acorn-gold);
+    .drawer-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
     }
 
     .form-group {
@@ -463,732 +541,672 @@
       gap: 6px;
     }
 
-    .form-group label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
+    .form-row-between {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
     }
 
-    .form-group input,
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mini-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-green-hover);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"],
     .form-group select,
     .form-group textarea {
       background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
       color: var(--text-main);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      width: 100%;
     }
 
     .form-group textarea {
-      min-height: 95px;
-      max-height: 200px;
+      min-height: 82px;
       resize: vertical;
+    }
+
+    .help-text {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .checkbox-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 0.8rem;
       color: var(--text-main);
       cursor: pointer;
     }
 
-    .help-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .drawer-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .save-btn {
       margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .btn-full {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-full.primary {
-      background: var(--accent);
-      color: #101711;
+      background: var(--accent-green);
+      color: #0f1610;
       border: none;
+      border-radius: var(--radius-md);
+      padding: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .btn-full.danger {
-      color: var(--danger);
-      border-color: rgba(229, 115, 115, 0.4);
-    }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 90;
-      display: none;
-    }
-
-    .overlay.show {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .save-btn:hover {
+      background: var(--accent-green-hover);
     }
   </style>
 </head>
 <body>
 
+  <!-- どんぐりSVGイラスト定義（再利用テンプレート） -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="acornBodyGrad" x1="20%" y1="15%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#e3a869" />
+        <stop offset="55%" stop-color="#b87333" />
+        <stop offset="100%" stop-color="#7a4419" />
+      </linearGradient>
+      <linearGradient id="acornCapGrad" x1="15%" y1="10%" x2="85%" y2="85%">
+        <stop offset="0%" stop-color="#6d4c41" />
+        <stop offset="100%" stop-color="#3e2723" />
+      </linearGradient>
+      <linearGradient id="acornLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9ccc65" />
+        <stop offset="100%" stop-color="#558b2f" />
+      </linearGradient>
+
+      <symbol id="icon-acorn" viewBox="0 0 64 64">
+        <!-- 葉っぱ -->
+        <path d="M35 13 C44 6, 56 10, 56 18 C50 22, 40 20, 35 13 Z" fill="url(#acornLeafGrad)" />
+        <path d="M36 14 Q45 14 53 17" stroke="#33691e" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <!-- ヘタ（軸） -->
+        <path d="M31 15 C31 9, 35 6, 38 7" stroke="#4e342e" stroke-width="4" fill="none" stroke-linecap="round" />
+        <!-- 実（ボディ） -->
+        <path d="M16 28 C15 44, 24 55, 32 58 C40 55, 49 44, 48 28 Z" fill="url(#acornBodyGrad)" />
+        <!-- 実のハイライト -->
+        <path d="M22 33 C21 40, 24 46, 27 49" stroke="rgba(255,255,255,0.38)" stroke-width="3" fill="none" stroke-linecap="round" />
+        <!-- 帽子（殻斗） -->
+        <path d="M12 26 C12 17, 21 13, 32 13 C43 13, 52 17, 52 26 C52 29, 49 31, 46 31 L18 31 C15 31, 12 29, 12 26 Z" fill="url(#acornCapGrad)" />
+        <!-- 帽子の網目模様 -->
+        <path d="M18 22 L23 27 M26 19 L32 27 M35 19 L41 27 M44 21 L47 26 M23 19 L18 26 M32 19 L26 27 M41 19 L35 27" stroke="#281815" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+      </symbol>
+    </defs>
+  </svg>
+
   <header>
     <div class="brand">
-      <div class="brand-icon">🌰</div>
+      <div class="brand-icon">
+        <svg class="acorn-svg" width="28" height="28"><use href="#icon-acorn" /></svg>
+      </div>
       <div class="brand-info">
-        <h1 id="header-title">どんぐりAI</h1>
+        <h1 id="headerTitle">どんぐりAI</h1>
         <div class="status-badge">
-          <span class="status-dot" id="status-dot"></span>
-          <span id="status-text">接続確認中...</span>
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">接続確認中...</span>
         </div>
       </div>
     </div>
     <div class="header-actions">
-      <button type="button" class="btn-icon" onclick="clearChat()" title="会話をリセット">🗑️ クリア</button>
-      <button type="button" class="btn-icon" onclick="toggleSettings(true)">⚙️ 設定</button>
+      <button class="btn-ghost" id="clearChatBtn" title="会話履歴をリセット">クリア</button>
+      <button class="btn-ghost" id="openSettingsBtn">設定</button>
     </div>
   </header>
 
-  <div class="main-wrapper">
-    <div class="chat-container">
-      <div id="chat-box"></div>
-
-      <div class="input-container">
-        <div class="input-box">
-          <textarea id="user-input" rows="1" placeholder="どんぐりAIに話しかける..."></textarea>
-          <button type="button" id="send-btn" class="send-btn" onclick="handleSendOrStop()">送信</button>
+  <main id="chatScrollArea">
+    <div class="chat-container" id="chatContainer">
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-illustration">
+          <svg class="acorn-svg" width="54" height="54"><use href="#icon-acorn" /></svg>
         </div>
-        <div class="input-hint">Enterで送信 / Shift + Enterで改行</div>
+        <h2>どんぐりAIへようこそ！</h2>
+        <p>森の王国の知恵袋AIです。下のボタンから話しかけるか、自由にメッセージを送ってみてください。</p>
+        <div class="quick-prompts">
+          <button class="quick-btn" data-prompt="自己紹介をして！">
+            <svg class="acorn-svg" width="16" height="16"><use href="#icon-acorn" /></svg>
+            自己紹介をして！
+          </button>
+          <button class="quick-btn" data-prompt="面白い雑学を1つ教えて！">
+            <svg class="acorn-svg" width="16" height="16"><use href="#icon-acorn" /></svg>
+            面白い雑学を教えて
+          </button>
+          <button class="quick-btn" data-prompt="HTMLとCSSでおしゃれなボタンのコードを書いて">
+            <svg class="acorn-svg" width="16" height="16"><use href="#icon-acorn" /></svg>
+            ボタンのコードを書いて
+          </button>
+          <button class="quick-btn" data-prompt="今日も頑張れる応援メッセージをください！">
+            <svg class="acorn-svg" width="16" height="16"><use href="#icon-acorn" /></svg>
+            応援メッセージ
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 
-  <div class="overlay" id="overlay" onclick="toggleSettings(false)"></div>
-  <aside class="settings-drawer" id="settings-drawer">
+  <footer>
+    <div class="input-wrapper">
+      <textarea id="userInput" rows="1" placeholder="どんぐりAIに話しかける..."></textarea>
+      <button class="send-btn" id="sendBtn">送信</button>
+    </div>
+    <div class="input-hint">Enterで送信 / Shift + Enterで改行</div>
+  </footer>
+
+  <!-- 設定ドロワー -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="settings-drawer" id="settingsDrawer">
     <div class="drawer-header">
-      <h3>⚙️ どんぐりAI 設定</h3>
-      <button type="button" class="btn-icon" onclick="toggleSettings(false)">✕</button>
+      <h2>
+        <svg class="acorn-svg" width="22" height="22"><use href="#icon-acorn" /></svg>
+        どんぐりAI 設定
+      </h2>
+      <button class="close-btn" id="closeSettingsBtn">✕</button>
     </div>
 
     <div class="form-group">
-      <label for="cfg-name">AIの名前</label>
-      <input type="text" id="cfg-name" value="どんぐりAI" />
+      <label for="aiNameInput">AIの名前</label>
+      <input type="text" id="aiNameInput" value="どんぐりAI" />
     </div>
 
     <div class="form-group">
-      <label for="cfg-url">
-        <span>API Base URL</span>
-        <button type="button" class="mini-action" onclick="checkConnection()">再接続テスト</button>
-      </label>
-      <input type="text" id="cfg-url" value="http://localhost:1235/v1" />
-      <p class="help-note">
-        ローカル実行時は <code>http://localhost:1235/v1</code>。GitHub Pages（HTTPS）公開時はHTTPSのOpenAI互換APIエンドポイントを指定してください。
-      </p>
+      <div class="form-row-between">
+        <label for="baseUrlInput">API Base URL</label>
+        <button type="button" class="mini-link-btn" id="testConnBtn">再接続テスト</button>
+      </div>
+      <input type="text" id="baseUrlInput" value="http://localhost:1235/v1" />
+      <p class="help-text">ローカル実行時は http://localhost:1235/v1。GitHub Pages（HTTPS）公開時はHTTPSのOpenAI互換APIエンドポイントを指定してください。</p>
     </div>
 
     <div class="form-group">
-      <label for="cfg-apikey">API Key（必要な場合のみ）</label>
-      <input type="password" id="cfg-apikey" placeholder="ローカルAPIなら空欄でOK" autocomplete="off" />
+      <label for="apiKeyInput">API Key（必要な場合のみ）</label>
+      <input type="password" id="apiKeyInput" placeholder="ローカルAPIなら空欄でOK" />
     </div>
 
     <div class="form-group">
-      <label for="cfg-model">使用モデル</label>
-      <select id="cfg-model">
-        <option value="local-model">自動選択（読み込み中モデル）</option>
+      <label for="modelSelect">使用モデル</label>
+      <select id="modelSelect">
+        <option value="google/gemma-4-e4b">google/gemma-4-e4b</option>
       </select>
     </div>
 
     <div class="form-group">
-      <label for="cfg-system">
-        <span>性格・システムプロンプト</span>
-        <button type="button" class="mini-action" onclick="resetPrompt()">初期値に戻す</button>
-      </label>
-      <textarea id="cfg-system"></textarea>
+      <div class="form-row-between">
+        <label for="systemPromptInput">性格・システムプロンプト</label>
+        <button type="button" class="mini-link-btn" id="resetPromptBtn">初期値に戻す</button>
+      </div>
+      <textarea id="systemPromptInput">あなたは森の王国の知恵袋「どんぐりAI」です。親しみやすく頼りになる相棒として、わかりやすく丁寧に答えてください。語尾には自然に「〜どん」をつけて話してください。</textarea>
       <label class="checkbox-row">
-        <input type="checkbox" id="cfg-use-system" checked />
-        <span>性格設定を会話に反映する（400エラー時はOFFで回避）</span>
+        <input type="checkbox" id="useSystemPromptCheck" checked />
+        性格設定を会話に反映する（400エラー時はOFFで回避）
       </label>
     </div>
 
     <div class="form-group">
-      <label for="cfg-temp">
-        <span>創造性 (Temperature)</span>
-        <span id="temp-val">0.7</span>
-      </label>
-      <input type="range" id="cfg-temp" min="0" max="1.5" step="0.1" value="0.7"
-             oninput="document.getElementById('temp-val').textContent = this.value" />
+      <div class="form-row-between">
+        <label for="tempRange">創造性 (Temperature)</label>
+        <span id="tempValue" style="font-size:0.82rem;font-weight:700;color:var(--accent-green-hover);">0.7</span>
+      </div>
+      <input type="range" id="tempRange" min="0" max="1.5" step="0.1" value="0.7" />
     </div>
 
-    <div class="drawer-actions">
-      <button type="button" class="btn-full primary" onclick="saveSettings()">💾 設定を保存する</button>
-      <button type="button" class="btn-full" onclick="exportChat()">📄 会話ログをテキスト保存</button>
-      <button type="button" class="btn-full danger" onclick="clearChat()">🗑️ 会話履歴をすべて削除</button>
-    </div>
+    <button class="save-btn" id="saveSettingsBtn">
+      <svg class="acorn-svg" width="18" height="18"><use href="#icon-acorn" /></svg>
+      設定を保存する
+    </button>
   </aside>
 
   <script>
     const DEFAULT_SYSTEM_PROMPT =
-      "あなたは森の王国の知恵袋「どんぐりAI」です。親しみやすく頼りになる相棒として、わかりやすく丁寧に答えてください。語尾には自然に「〜どん」をつけて話してください。";
+      'あなたは森の王国の知恵袋「どんぐりAI」です。親しみやすく頼りになる相棒として、わかりやすく丁寧に答えてください。語尾には自然に「〜どん」をつけて話してください。';
 
-    const STORAGE_KEY_CFG = "donguri_ai_config_v3";
-    const STORAGE_KEY_HIST = "donguri_ai_history_v3";
+    const STORAGE_KEY_SETTINGS = 'donguri_ai_settings_v3';
+    const STORAGE_KEY_HISTORY = 'donguri_ai_history_v3';
 
-    let config = {
-      name: "どんぐりAI",
-      baseUrl: "http://localhost:1235/v1",
-      apiKey: "",
-      model: "local-model",
+    const defaultSettings = {
+      aiName: 'どんぐりAI',
+      baseUrl: 'http://localhost:1235/v1',
+      apiKey: '',
+      model: 'google/gemma-4-e4b',
       systemPrompt: DEFAULT_SYSTEM_PROMPT,
       useSystemPrompt: true,
       temperature: 0.7
     };
 
-    let chatHistory = [];
-    let abortController = null;
+    let settings = loadSettings();
+    let chatHistory = loadHistory();
     let isGenerating = false;
 
-    const chatBox = document.getElementById("chat-box");
-    const userInput = document.getElementById("user-input");
-    const sendBtn = document.getElementById("send-btn");
+    // DOM要素
+    const headerTitle = document.getElementById('headerTitle');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const chatScrollArea = document.getElementById('chatScrollArea');
+    const chatContainer = document.getElementById('chatContainer');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const clearChatBtn = document.getElementById('clearChatBtn');
 
-    // ストレージ安全ラッパー（file:// や容量制限でも例外で止めない）
-    function safeStorageGet(key) {
+    // 設定ドロワーDOM
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const settingsDrawer = document.getElementById('settingsDrawer');
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const aiNameInput = document.getElementById('aiNameInput');
+    const baseUrlInput = document.getElementById('baseUrlInput');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const modelSelect = document.getElementById('modelSelect');
+    const systemPromptInput = document.getElementById('systemPromptInput');
+    const useSystemPromptCheck = document.getElementById('useSystemPromptCheck');
+    const tempRange = document.getElementById('tempRange');
+    const tempValue = document.getElementById('tempValue');
+    const testConnBtn = document.getElementById('testConnBtn');
+    const resetPromptBtn = document.getElementById('resetPromptBtn');
+    const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+
+    // 安全なストレージ読み書き（file:// や容量上限エラー対策）
+    function loadSettings() {
       try {
-        return localStorage.getItem(key);
-      } catch (_) {
-        return null;
+        const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (!raw) return { ...defaultSettings };
+        return { ...defaultSettings, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultSettings };
       }
     }
 
-    function safeStorageSet(key, value) {
+    function saveSettingsToStorage(obj) {
       try {
-        localStorage.setItem(key, value);
-        return true;
-      } catch (_) {
-        return false;
-      }
-    }
-
-    function safeStorageRemove(key) {
-      try {
-        localStorage.removeItem(key);
-      } catch (_) {}
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      loadConfig();
-      loadHistory();
-      renderChat();
-      checkConnection();
-    });
-
-    userInput.addEventListener("input", function () {
-      this.style.height = "auto";
-      this.style.height = Math.min(this.scrollHeight, 160) + "px";
-    });
-
-    userInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
-        e.preventDefault();
-        if (!isGenerating) sendMessage();
-      }
-    });
-
-    function buildHeaders() {
-      const headers = { "Content-Type": "application/json" };
-      if (config.apiKey) {
-        headers["Authorization"] = `Bearer ${config.apiKey}`;
-      }
-      return headers;
-    }
-
-    function loadConfig() {
-      const saved = safeStorageGet(STORAGE_KEY_CFG);
-      if (saved) {
-        try {
-          config = { ...config, ...JSON.parse(saved) };
-        } catch (_) {}
-      }
-      document.getElementById("cfg-name").value = config.name;
-      document.getElementById("cfg-url").value = config.baseUrl;
-      document.getElementById("cfg-apikey").value = config.apiKey || "";
-      document.getElementById("cfg-system").value = config.systemPrompt;
-      document.getElementById("cfg-use-system").checked = config.useSystemPrompt !== false;
-      document.getElementById("cfg-temp").value = config.temperature;
-      document.getElementById("temp-val").textContent = config.temperature;
-      document.getElementById("header-title").textContent = config.name;
-      document.title = config.name;
-
-      const select = document.getElementById("cfg-model");
-      if (config.model && ![...select.options].some((o) => o.value === config.model)) {
-        const opt = document.createElement("option");
-        opt.value = config.model;
-        opt.textContent = config.model;
-        select.appendChild(opt);
-      }
-      select.value = config.model || "local-model";
-    }
-
-    function saveSettings() {
-      config.name = document.getElementById("cfg-name").value.trim() || "どんぐりAI";
-      config.baseUrl = document.getElementById("cfg-url").value.trim().replace(/\/+$/, "") || "http://localhost:1235/v1";
-      config.apiKey = document.getElementById("cfg-apikey").value.trim();
-      config.model = document.getElementById("cfg-model").value || "local-model";
-      config.systemPrompt = document.getElementById("cfg-system").value.trim() || DEFAULT_SYSTEM_PROMPT;
-      config.useSystemPrompt = document.getElementById("cfg-use-system").checked;
-      config.temperature = parseFloat(document.getElementById("cfg-temp").value) || 0.7;
-
-      safeStorageSet(STORAGE_KEY_CFG, JSON.stringify(config));
-      document.getElementById("header-title").textContent = config.name;
-      document.title = config.name;
-      toggleSettings(false);
-      checkConnection();
-    }
-
-    function resetPrompt() {
-      document.getElementById("cfg-system").value = DEFAULT_SYSTEM_PROMPT;
-    }
-
-    function toggleSettings(open) {
-      document.getElementById("settings-drawer").classList.toggle("open", open);
-      document.getElementById("overlay").classList.toggle("show", open);
-    }
-
-    async function checkConnection() {
-      const dot = document.getElementById("status-dot");
-      const text = document.getElementById("status-text");
-      const select = document.getElementById("cfg-model");
-
-      dot.className = "status-dot";
-      text.textContent = "接続確認中...";
-
-      if (window.location.protocol === "https:" && config.baseUrl.startsWith("http://localhost")) {
-        dot.className = "status-dot offline";
-        text.textContent = "HTTPS公開ページからは localhost に接続できません";
-        return;
-      }
-
-      try {
-        const res = await fetch(`${config.baseUrl}/models`, {
-          headers: buildHeaders()
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-
-        dot.className = "status-dot online";
-        const models = Array.isArray(data.data) ? data.data : [];
-
-        if (models.length > 0) {
-          select.innerHTML = "";
-          models.forEach((m) => {
-            const opt = document.createElement("option");
-            opt.value = m.id;
-            opt.textContent = m.id;
-            select.appendChild(opt);
-          });
-          if (models.some((m) => m.id === config.model)) {
-            select.value = config.model;
-          } else {
-            config.model = models[0].id;
-            select.value = config.model;
-          }
-          text.textContent = `接続OK (${config.model})`;
-        } else {
-          text.textContent = `接続OK (${config.model})`;
-        }
-      } catch (_) {
-        dot.className = "status-dot offline";
-        text.textContent = "未接続（設定からURLとAPIを確認）";
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(obj));
+      } catch (e) {
+        console.warn('設定の保存をスキップしました:', e);
       }
     }
 
     function loadHistory() {
-      const saved = safeStorageGet(STORAGE_KEY_HIST);
-      if (saved) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryToStorage(arr) {
+      try {
+        const trimmed = arr.slice(-24);
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(trimmed));
+      } catch (e) {
         try {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) chatHistory = parsed;
-        } catch (_) {
-          chatHistory = [];
+          localStorage.removeItem(STORAGE_KEY_HISTORY);
+          localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(arr.slice(-8)));
+        } catch (err) {
+          console.warn('履歴の保存をスキップしました:', err);
         }
       }
     }
 
-    function saveHistory() {
-      if (safeStorageSet(STORAGE_KEY_HIST, JSON.stringify(chatHistory))) return;
+    // SVGどんぐりHTML生成ヘルパー
+    function getAcornSvgHtml(size = 22) {
+      return `<svg class="acorn-svg" width="${size}" height="${size}"><use href="#icon-acorn" /></svg>`;
+    }
 
-      const copy = [...chatHistory];
-      while (copy.length > 2) {
-        copy.splice(0, 2);
-        if (safeStorageSet(STORAGE_KEY_HIST, JSON.stringify(copy))) {
-          chatHistory = copy;
-          return;
-        }
+    // 初期化
+    function init() {
+      applySettingsToUI();
+      if (chatHistory.length > 0) {
+        welcomeScreen.style.display = 'none';
+        chatHistory.forEach(msg => renderMessage(msg.role, msg.content, false));
       }
-      safeStorageRemove(STORAGE_KEY_HIST);
+      checkConnection();
     }
 
-    function clearChat() {
-      if (isGenerating && abortController) abortController.abort();
-      chatHistory = [];
-      saveHistory();
-      renderChat();
-    }
+    function applySettingsToUI() {
+      headerTitle.textContent = settings.aiName || 'どんぐりAI';
+      aiNameInput.value = settings.aiName;
+      baseUrlInput.value = settings.baseUrl;
+      apiKeyInput.value = settings.apiKey;
+      systemPromptInput.value = settings.systemPrompt;
+      useSystemPromptCheck.checked = settings.useSystemPrompt;
+      tempRange.value = settings.temperature;
+      tempValue.textContent = settings.temperature;
 
-    function exportChat() {
-      if (chatHistory.length === 0) return alert("保存する会話履歴がありません。");
-      const lines = chatHistory.map(
-        (m) => `【${m.role === "user" ? "あなた" : config.name}】\n${m.content}\n`
-      );
-      const blob = new Blob([lines.join("\n---\n\n")], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `donguri-ai-log-${new Date().toISOString().slice(0, 10)}.txt`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function renderChat() {
-      chatBox.innerHTML = "";
-      if (chatHistory.length === 0) {
-        chatBox.innerHTML = `
-          <div class="welcome-card">
-            <div class="big-emoji">🌰</div>
-            <h2>${escapeHtml(config.name)} へようこそ！</h2>
-            <p>森の王国の知恵袋AIです。下のボタンから話しかけるか、自由にメッセージを送ってみてください。</p>
-            <div class="quick-prompts">
-              <button type="button" class="quick-btn" onclick="quickAsk('自己紹介をして！')">👋 自己紹介をして！</button>
-              <button type="button" class="quick-btn" onclick="quickAsk('面白い雑学を1つ教えて')">💡 面白い雑学を教えて</button>
-              <button type="button" class="quick-btn" onclick="quickAsk('HTMLとCSSでかっこいいボタンを作るコードを書いて')">💻 ボタンのコードを書いて</button>
-              <button type="button" class="quick-btn" onclick="quickAsk('今日の勉強や作業の応援メッセージをお願い！')">🔥 応援メッセージ</button>
-            </div>
-          </div>
-        `;
-        return;
+      if (!Array.from(modelSelect.options).some(opt => opt.value === settings.model)) {
+        const opt = document.createElement('option');
+        opt.value = settings.model;
+        opt.textContent = settings.model;
+        modelSelect.appendChild(opt);
       }
-
-      chatHistory.forEach((msg) => {
-        appendMessageElement(msg.role, msg.content);
-      });
-      scrollToBottom();
+      modelSelect.value = settings.model;
     }
 
-    function quickAsk(text) {
-      if (isGenerating) return;
-      sendMessage(text);
-    }
+    // 接続テスト＆モデル一覧取得
+    async function checkConnection() {
+      const base = baseUrlInput.value.trim().replace(/\/+$/, '');
+      statusDot.className = 'status-dot';
+      statusText.textContent = '接続確認中...';
 
-    function appendMessageElement(role, content, isError = false) {
-      const row = document.createElement("div");
-      row.className = `message-row ${role} ${isError ? "error" : ""}`;
+      const headers = {};
+      const key = apiKeyInput.value.trim();
+      if (key) headers['Authorization'] = `Bearer ${key}`;
 
-      const avatar = document.createElement("div");
-      avatar.className = "avatar";
-      avatar.textContent = role === "user" ? "🧑" : "🌰";
+      try {
+        const res = await fetch(`${base}/models`, { headers });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const models = Array.isArray(data.data) ? data.data : [];
 
-      const wrap = document.createElement("div");
-      wrap.className = "bubble-wrap";
+        // 埋め込み用モデルを除外したチャット候補を優先表示
+        const chatModels = models.filter(m => !m.id.includes('embedding'));
+        const listToUse = chatModels.length > 0 ? chatModels : models;
 
-      const name = document.createElement("div");
-      name.className = "sender-name";
-      name.textContent = role === "user" ? "あなた" : config.name;
+        if (listToUse.length > 0) {
+          const currentSelected = settings.model;
+          modelSelect.innerHTML = '';
+          listToUse.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m.id;
+            opt.textContent = m.id;
+            modelSelect.appendChild(opt);
+          });
 
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-      bubble.innerHTML = formatMessage(content);
-
-      wrap.appendChild(name);
-      wrap.appendChild(bubble);
-
-      if (!isError && content) {
-        const actions = document.createElement("div");
-        actions.className = "msg-actions";
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "mini-action";
-        copyBtn.textContent = "📋 コピー";
-        copyBtn.onclick = () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(content).catch(() => {});
+          if (listToUse.some(m => m.id === currentSelected)) {
+            modelSelect.value = currentSelected;
+          } else {
+            modelSelect.value = listToUse[0].id;
+            settings.model = listToUse[0].id;
+            saveSettingsToStorage(settings);
           }
-          copyBtn.textContent = "✅ コピー完了";
-          setTimeout(() => (copyBtn.textContent = "📋 コピー"), 1500);
+        }
+
+        statusDot.className = 'status-dot ok';
+        statusText.textContent = `接続OK (${modelSelect.value})`;
+      } catch (err) {
+        statusDot.className = 'status-dot err';
+        statusText.textContent = '未接続（ローカルサーバーを確認）';
+      }
+    }
+
+    // メッセージ描画
+    function renderMessage(role, content, isError = false) {
+      if (welcomeScreen) welcomeScreen.style.display = 'none';
+
+      const row = document.createElement('div');
+      row.className = `message-row ${role === 'user' ? 'user' : 'ai'}`;
+
+      const avatar = document.createElement('div');
+      avatar.className = `avatar ${role === 'user' ? 'user' : 'ai'}`;
+      if (role === 'user') {
+        avatar.textContent = '君';
+      } else {
+        avatar.innerHTML = getAcornSvgHtml(22);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'message-body';
+
+      const label = document.createElement('div');
+      label.className = 'sender-label';
+      label.textContent = role === 'user' ? 'あなた' : (settings.aiName || 'どんぐりAI');
+
+      const bubble = document.createElement('div');
+      bubble.className = `bubble ${isError ? 'error' : ''}`;
+      bubble.innerHTML = formatContent(content);
+
+      body.appendChild(label);
+      body.appendChild(bubble);
+
+      if (!isError) {
+        const actions = document.createElement('div');
+        actions.className = 'msg-actions';
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = 'コピー';
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(content);
+          copyBtn.textContent = 'コピー完了！';
+          setTimeout(() => (copyBtn.textContent = 'コピー'), 1500);
         };
         actions.appendChild(copyBtn);
-        wrap.appendChild(actions);
+        body.appendChild(actions);
       }
 
       row.appendChild(avatar);
-      row.appendChild(wrap);
-      chatBox.appendChild(row);
+      row.appendChild(body);
+      chatContainer.appendChild(row);
+      chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
       return bubble;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">");
+    // シンプルなMarkdown（コードブロック・インラインコード・太字）整形
+    function formatContent(text) {
+      const escaped = text
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
+
+      return escaped
+        .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     }
 
-    function formatMessage(text) {
-      if (!text) return "";
-      const codeBlocks = [];
-      let processed = String(text).replace(/```(\w*)\n([\s\S]*?)```/g, (_, _lang, code) => {
-        const id = codeBlocks.length;
-        const escapedCode = escapeHtml(code.trim());
-        codeBlocks.push(
-          `<pre><button type="button" class="copy-code-btn" onclick="copyCodeBlock(this)">Copy</button><code>${escapedCode}</code></pre>`
-        );
-        return `@@CODEBLOCK_${id}@@`;
+    // ローディング吹き出し表示
+    function showTypingIndicator() {
+      if (welcomeScreen) welcomeScreen.style.display = 'none';
+      const row = document.createElement('div');
+      row.className = 'message-row ai';
+      row.id = 'typingRow';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar ai';
+      avatar.innerHTML = getAcornSvgHtml(22);
+
+      const body = document.createElement('div');
+      body.className = 'message-body';
+
+      const label = document.createElement('div');
+      label.className = 'sender-label';
+      label.textContent = settings.aiName || 'どんぐりAI';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+
+      body.appendChild(label);
+      body.appendChild(bubble);
+      row.appendChild(avatar);
+      row.appendChild(body);
+      chatContainer.appendChild(row);
+      chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typingRow');
+      if (el) el.remove();
+    }
+
+    // メッセージ送信処理
+    async function sendMessage(textOverride) {
+      if (isGenerating) return;
+      const text = (typeof textOverride === 'string' ? textOverride : userInput.value).trim();
+      if (!text) return;
+
+      if (!textOverride) {
+        userInput.value = '';
+        userInput.style.height = 'auto';
+      }
+
+      isGenerating = true;
+      sendBtn.disabled = true;
+
+      renderMessage('user', text);
+      chatHistory.push({ role: 'user', content: text });
+      saveHistoryToStorage(chatHistory);
+
+      showTypingIndicator();
+
+      const base = settings.baseUrl.trim().replace(/\/+$/, '');
+      const headers = { 'Content-Type': 'application/json' };
+      if (settings.apiKey.trim()) {
+        headers['Authorization'] = `Bearer ${settings.apiKey.trim()}`;
+      }
+
+      const messagesPayload = [];
+      if (settings.useSystemPrompt && settings.systemPrompt.trim()) {
+        messagesPayload.push({ role: 'system', content: settings.systemPrompt.trim() });
+      }
+      // 直近12件のみ送信してトークン超過を防止
+      chatHistory.slice(-12).forEach(m => {
+        messagesPayload.push({ role: m.role, content: m.content });
       });
-
-      processed = escapeHtml(processed);
-      processed = processed.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
-      processed = processed.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-
-      codeBlocks.forEach((block, id) => {
-        processed = processed.replace(`@@CODEBLOCK_${id}@@`, block);
-      });
-
-      return processed;
-    }
-
-    function copyCodeBlock(btn) {
-      const code = btn.nextElementSibling ? btn.nextElementSibling.textContent : "";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(() => {});
-      }
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy"), 1500);
-    }
-
-    function scrollToBottom() {
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function handleSendOrStop() {
-      if (isGenerating && abortController) {
-        abortController.abort();
-      } else {
-        sendMessage();
-      }
-    }
-
-    function setGeneratingState(state) {
-      isGenerating = state;
-      if (state) {
-        sendBtn.textContent = "停止";
-        sendBtn.classList.add("stop");
-      } else {
-        sendBtn.textContent = "送信";
-        sendBtn.classList.remove("stop");
-      }
-    }
-
-    // 400エラーを起こしやすいモデルでも通るように user/assistant 交互形式で組み立てる
-    function buildPayloadMessages() {
-      const normalized = [];
-      for (const msg of chatHistory) {
-        const role = msg.role === "assistant" ? "assistant" : "user";
-        if (normalized.length > 0 && normalized[normalized.length - 1].role === role) {
-          normalized[normalized.length - 1].content += "\n\n" + msg.content;
-        } else {
-          normalized.push({ role, content: msg.content });
-        }
-      }
-
-      if (config.useSystemPrompt && config.systemPrompt && normalized.length > 0 && normalized[0].role === "user") {
-        normalized[0] = {
-          role: "user",
-          content: `【設定】${config.systemPrompt}\n\n${normalized[0].content}`
-        };
-      }
-      return normalized;
-    }
-
-    async function requestNonStreaming(payloadMessages) {
-      const response = await fetch(`${config.baseUrl}/chat/completions`, {
-        method: "POST",
-        headers: buildHeaders(),
-        signal: abortController.signal,
-        body: JSON.stringify({
-          model: config.model,
-          messages: payloadMessages,
-          temperature: config.temperature,
-          stream: false
-        })
-      });
-
-      if (!response.ok) {
-        let detail = "";
-        try {
-          const errJson = await response.json();
-          detail = errJson.error?.message ? ` - ${errJson.error.message}` : "";
-        } catch (_) {}
-        throw new Error(`サーバーエラー (${response.status})${detail}`);
-      }
-
-      const data = await response.json();
-      return (
-        data.choices?.[0]?.message?.content ??
-        data.choices?.[0]?.text ??
-        ""
-      );
-    }
-
-    async function sendMessage(overrideText = null) {
-      const text = (overrideText !== null ? overrideText : userInput.value).trim();
-      if (!text || isGenerating) return;
-
-      if (window.location.protocol === "https:" && config.baseUrl.startsWith("http://localhost")) {
-        appendMessageElement(
-          "assistant",
-          "HTTPSで公開されたページからは、自分のPCの http://localhost に直接接続できません。⚙️ 設定 からHTTPS対応のAPIエンドポイントを指定してください。",
-          true
-        );
-        scrollToBottom();
-        return;
-      }
-
-      if (chatHistory.length === 0) chatBox.innerHTML = "";
-
-      chatHistory.push({ role: "user", content: text });
-      saveHistory();
-      appendMessageElement("user", text);
-
-      if (overrideText === null) {
-        userInput.value = "";
-        userInput.style.height = "auto";
-      }
-      scrollToBottom();
-
-      const aiBubble = appendMessageElement("assistant", "考え中...");
-      scrollToBottom();
-
-      setGeneratingState(true);
-      abortController = new AbortController();
-
-      const payloadMessages = buildPayloadMessages();
-      let fullReply = "";
 
       try {
-        // まずストリーミングで試行し、400等の場合は自動で一括受信へフォールバック
-        const response = await fetch(`${config.baseUrl}/chat/completions`, {
-          method: "POST",
-          headers: buildHeaders(),
-          signal: abortController.signal,
+        const response = await fetch(`${base}/chat/completions`, {
+          method: 'POST',
+          headers,
           body: JSON.stringify({
-            model: config.model,
-            messages: payloadMessages,
-            temperature: config.temperature,
-            stream: true
+            model: settings.model,
+            messages: messagesPayload,
+            temperature: Number(settings.temperature)
           })
         });
 
-        if (!response.ok || !response.body) {
-          fullReply = await requestNonStreaming(payloadMessages);
-        } else {
-          const reader = response.body.getReader();
-          const decoder = new TextDecoder("utf-8");
-          let buffer = "";
-
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split("\n");
-            buffer = lines.pop();
-
-            for (const line of lines) {
-              const trimmed = line.trim();
-              if (!trimmed || !trimmed.startsWith("data:")) continue;
-              const dataStr = trimmed.replace(/^data:\s*/, "");
-              if (dataStr === "[DONE]") break;
-
-              try {
-                const json = JSON.parse(dataStr);
-                const delta =
-                  json.choices?.[0]?.delta?.content ??
-                  json.choices?.[0]?.message?.content ??
-                  json.choices?.[0]?.text ??
-                  "";
-                if (delta) {
-                  fullReply += delta;
-                  aiBubble.innerHTML = formatMessage(fullReply);
-                  scrollToBottom();
-                }
-              } catch (_) {}
-            }
+        if (!response.ok) {
+          let errDetail = '';
+          try {
+            const errJson = await response.json();
+            errDetail = errJson.error?.message || JSON.stringify(errJson);
+          } catch {
+            errDetail = await response.text();
           }
-
-          if (!fullReply) {
-            fullReply = await requestNonStreaming(payloadMessages);
-          }
+          throw new Error(`サーバーエラー (${response.status}) - ${errDetail}`);
         }
 
-        if (!fullReply) {
-          fullReply = "（応答が空でした。Bionic側でQwenやGemmaなどのチャットモデルに切り替えて試してみてください）";
-        }
+        const data = await response.json();
+        const reply = data.choices?.[0]?.message?.content || '（返答が空でした）';
 
-        chatHistory.push({ role: "assistant", content: fullReply });
-        saveHistory();
-        renderChat();
+        removeTypingIndicator();
+        renderMessage('assistant', reply);
+        chatHistory.push({ role: 'assistant', content: reply });
+        saveHistoryToStorage(chatHistory);
+
+        statusDot.className = 'status-dot ok';
+        statusText.textContent = `接続OK (${settings.model})`;
       } catch (err) {
-        if (err.name === "AbortError") {
-          if (fullReply) {
-            chatHistory.push({ role: "assistant", content: fullReply + "（停止）" });
-            saveHistory();
-          }
-          renderChat();
-        } else {
-          const row = aiBubble.closest(".message-row");
-          if (row) row.remove();
-          appendMessageElement(
-            "assistant",
-            `通信エラーが発生しました：\n${err.message}\n\n【確認ポイント】\n1. Bionicが起動し、チャット対応モデル（Qwen / Gemma など）が選ばれているか\n2. 設定のBase URL（現在: ${config.baseUrl}）とCORS設定が正しいか\n3. 400エラーが続く場合は、⚙️ 設定の「性格設定を会話に反映する」のチェックを外して試してください`,
-            true
-          );
-          scrollToBottom();
-        }
+        removeTypingIndicator();
+        const helpMsg =
+          `通信エラーが発生しました：\n${err.message}\n\n` +
+          `【確認ポイント】\n` +
+          `1. ターミナルで lms load したモデル（${settings.model}）が選ばれているか\n` +
+          `2. APIサーバーが起動しているか（必要なら lms server start --port 1235 --cors）\n` +
+          `3. 400エラーが続く場合は、設定の「性格設定を会話に反映する」のチェックを外して試してください`;
+        renderMessage('assistant', helpMsg, true);
       } finally {
-        setGeneratingState(false);
-        abortController = null;
+        isGenerating = false;
+        sendBtn.disabled = false;
+        userInput.focus();
       }
     }
+
+    // イベントリスナー
+    sendBtn.addEventListener('click', () => sendMessage());
+
+    userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    userInput.addEventListener('input', () => {
+      userInput.style.height = 'auto';
+      userInput.style.height = Math.min(userInput.scrollHeight, 160) + 'px';
+    });
+
+    document.querySelectorAll('.quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-prompt');
+        sendMessage(prompt);
+      });
+    });
+
+    clearChatBtn.addEventListener('click', () => {
+      chatHistory = [];
+      saveHistoryToStorage([]);
+      chatContainer.innerHTML = '';
+      chatContainer.appendChild(welcomeScreen);
+      welcomeScreen.style.display = 'block';
+    });
+
+    // ドロワー開閉
+    function openDrawer() {
+      settingsDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+
+    function closeDrawer() {
+      settingsDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    openSettingsBtn.addEventListener('click', openDrawer);
+    closeSettingsBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    tempRange.addEventListener('input', () => {
+      tempValue.textContent = tempRange.value;
+    });
+
+    testConnBtn.addEventListener('click', () => {
+      checkConnection();
+    });
+
+    resetPromptBtn.addEventListener('click', () => {
+      systemPromptInput.value = DEFAULT_SYSTEM_PROMPT;
+    });
+
+    saveSettingsBtn.addEventListener('click', () => {
+      settings = {
+        aiName: aiNameInput.value.trim() || 'どんぐりAI',
+        baseUrl: baseUrlInput.value.trim() || 'http://localhost:1235/v1',
+        apiKey: apiKeyInput.value.trim(),
+        model: modelSelect.value,
+        systemPrompt: systemPromptInput.value,
+        useSystemPrompt: useSystemPromptCheck.checked,
+        temperature: parseFloat(tempRange.value)
+      };
+      saveSettingsToStorage(settings);
+      applySettingsToUI();
+      checkConnection();
+      closeDrawer();
+    });
+
+    init();
   </script>
 </body>
 </html>
